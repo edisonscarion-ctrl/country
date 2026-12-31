@@ -1,13 +1,14 @@
 
 import './App.css'
 import { useState, useEffect } from 'react'
+import search from './search.svg'
 
 function App() {
   const [data, setData] = useState(null)
   const [load, setLoad] = useState(true)
   const [error, setError] = useState(null)
    const [change,setChange]=useState(false)
-   
+  const [query,setQuery]=useState(" ");
    
 
   useEffect(() => {
@@ -37,27 +38,29 @@ function App() {
   }
  console.log(data)
  const countries = Array.isArray(data) ? data : []
-// const [search,setSearch]=useState(countries);
- function find(e){
-   setSearch(search.filter((value)=>value.name.includes(e.target.value)))
- }
+
+ const nation=countries.filter((value)=>
+  value.name.toLowerCase().includes(query.toLowerCase())
+)
+
 
 return (
-  <div className="all">
-    <div className="top1" id={change ? "dark" : "top"}>
+  <div className="all" theme={change ? "dark" : "top"}>
+    <div className="top1" >
       <h1 className="color">Where in the world?</h1>
       <div className="mode" onClick={() => setChange(!change)}>
-        <p>{change ? "Dark Mode" : "Light Mode"}</p>
+        <p>{change ? "LIght Mode" : "Dark Mode"}</p>
       </div>
     </div>
     <div className="search">
+      <img src={search} alt="Q" />
       <input type="text" 
       placeholder='Search for a country'
-      onChange={find}
+      onChange={(e)=>setQuery(e.target.value)}
       />
     </div>
  <div className="country">
-  {countries.map((value)=>
+  {nation.map((value)=>
   <div className="nation">
     <div className="image">
       <img src={value.flag} alt="" />

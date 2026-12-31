@@ -1,10 +1,27 @@
+:root{
+  --fontColor:#121315;
+  --backtop:#ffffff;
+  --backbottom:#fafafa;
+}
+[theme="dark"]{
+    --fontColor:#ecf1f6;
+  --backtop:#2b3743;
+  --backbottom:#202d36;
+}
+body{
+   background-color: var(--backtop);
+   margin: 0;
+   padding: 0;
+}
+
 .all{
   margin: 0;
   padding: 0;
   overflow: hidden;
   box-sizing: border-box;
   padding-top: 0px;
-  background-color: #fafafa;
+  background-color: var(--backtop);
+  color: var(--fontColor);
 }
 .top1{
   margin-top: 0px;
@@ -12,19 +29,14 @@
   flex-direction: row;
   width: 100%;
   height: 100px;
-  /* background-color: blue; */
+  background-color: var(--backtop);
   position: fixed;
   top: 0;
   left: 0;
-  border: 2px solid #2b3743;
+  border: 2px solid var(--backbottom);
   align-items: center;
 }
-#dark{
-  background-color: #2b3743;
-}
-#top{
-  background-color: #ffffff;
-}
+
 
 .mode{
   margin-left: auto;
@@ -55,12 +67,12 @@
   height: auto;
   display: flex;
   flex-direction: column;
-   background-color: #ffffff;
+   background-color:  var(--backbottom);
    /* background-color: red; */
    margin-bottom: 10px;
-   border: 2px solid #ffffff;;
+   border: 2px solid var(--backbottom);;
      border-radius: 12px;
-     box-shadow: 2px 2px  rgb(247, 233, 233);
+     box-shadow: 2px 2px  var(--backbottom);
     
 }
 .image{
@@ -79,5 +91,40 @@
    padding: 4px 10px;
 }
 .search{
-  margin-top: 200px;
+  /* margin-top: 200px; */
+  background-color:  var(--backbottom);
+  width: 86%;
+  height: 50px;
+  max-width: 400px;
+  min-width: 250px;
+  margin: 100px auto;
+  text-align: center;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  border: 2px solid  var(--backbottom);
+  border-radius: 6px;
+  box-shadow: 4px 4px var(--backtop);
+  padding-left: 20px;
+  position: fixed;
+  left: 2%;
+  top: 1%;
+}
+.search input{
+  width: 80%;
+  height: 50px;
+  border: 2px solid var(--backbottom);
+  border-radius: 6px;
+  display: flex;
+  padding-left: 20px;
+  background-color: var(--backbottom);
+  color: var(--fontColor);
+}
+.search img{
+  width: 20px;
+  height: 20px;
+}
+.search input:focus{
+  border-color: var(--backbottom);
+  outline: none;
 }
